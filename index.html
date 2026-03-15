@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma coisa pra te mostrar ❤️</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI',sans-serif;
+background: linear-gradient(135deg,#ff9ecf,#ffc3e6,#ffd9f2);
+color:#fff;
+margin:0;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+text-align:center
+}
+
+.page{
+display:none;
+max-width:700px;
+padding:40px;
+background:rgba(0,0,0,0.35);
+backdrop-filter: blur(6px);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+animation:fade 1s
+}
+
+.page.active{display:block}
+
+h1{font-size:32px;margin-bottom:10px}
+
+h2{font-size:26px}
+
+button{
+margin-top:30px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:.3s
+}
+
+button:hover{transform:scale(1.08)}
+
+.next{background:#ff4fa3;color:white}
+
+.yes{background:#ff2f7a;color:white;font-size:18px}
+
+.no{background:#444;color:white}
+
+.edit{
+border:2px dashed rgba(255,255,255,0.5);
+padding:20px;
+border-radius:12px;
+margin-top:20px;
+background:rgba(255,255,255,0.08)
+}
+
+/* corações flutuando */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.7
+}
+
+/* borboletas */
+.butterfly{
+position:absolute;
+font-size:26px;
+animation:fly 12s linear infinite;
+opacity:.9
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+
+@keyframes fly{
+0%{transform:translateX(-10vw) translateY(20vh)}
+50%{transform:translateX(50vw) translateY(40vh)}
+100%{transform:translateX(110vw) translateY(10vh)}
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- corações -->
+<div class="heart" style="left:10%">💖</div>
+<div class="heart" style="left:25%;animation-delay:2s">💗</div>
+<div class="heart" style="left:50%;animation-delay:4s">💓</div>
+<div class="heart" style="left:70%;animation-delay:1s">💞</div>
+<div class="heart" style="left:85%;animation-delay:3s">💕</div>
+
+<!-- borboletas -->
+<div class="butterfly" style="top:20%">🦋</div>
+<div class="butterfly" style="top:60%;animation-delay:4s">🦋</div>
+<div class="butterfly" style="top:40%;animation-delay:7s">🦋</div>
+
+<div class="page active" id="p1">
+<h1>Oi...</h1>
+<div class="edit" contenteditable="true">
+Sabe… eu estava pensando em como falar isso pra você, e percebi que não existe jeito perfeito, então vou falar do jeito mais sincero, usando meu coração para falar tudo...
+</div>
+<button class="next" onclick="nextPage()">Continuar</button>
+</div>
+
+<div class="page" id="p2">
+<h1>Tem uma coisa que eu queria te dizer</h1>
+<div class="edit" contenteditable="true">
+Desde que te conheci, muita coisa ficou diferente eu mudei de uma forma que eu nunca achei que fosse por ninguém. Meus dias ficaram mais leves e eu ficava bobo, as conversas mais interessantes e até as coisas simples começaram a ter mais sentido. É estranho como uma pessoa consegue mudar tanto o nosso mundo… e você fez isso comigo mexeu comigo a ponto de eu virar um tremendo bobão.
+</div>
+<button class="next" onclick="nextPage()">Continuar</button>
+</div>
+
+<div class="page" id="p3">
+<h1>Sabe quando...</h1>
+<div class="edit" contenteditable="true">
+A gente está em call? sua companhia me faz tão bem.... o seu jeito de falar seu jeito de sorrir a sua voz... o jeito que você observa as coisas acho tudo tão incrivel... você em si é incrivel, até o jeito que você xinga e faz brincadeira acho incrivel... os momentos que a gente demonstra carinho um pelo outro fico mó bobão kkkkkk
+</div>
+<button class="next" onclick="nextPage()">Continuar</button>
+</div>
+
+<div class="page" id="p4">
+<h1>Eu gosto muito de você</h1>
+<div class="edit" contenteditable="true">
+Eu gosto do teu jeito, do teu sorriso, da tua companhia e até das nossas conversas aleatórias e até quando estamos em call e mesmo sem falar nada um com o outro é como se estivessimos nós falando por pensamento. Gosto da forma como você consegue me fazer rir e também da paz que sinto quando falo contigo 💓 então eu preciso te perguntar...
+</div>
+<button class="next" onclick="nextPage()">Última página</button>
+</div>
+
+<div class="page" id="p5">
+<h1>Então eu preciso te perguntar...</h1>
+<h2>Você quer namorar comigo? ❤️</h2>
+
+<button class="yes" onclick="yes()">SIM ❤️</button>
+<button class="no" onclick="moveButton(this)">Não</button>
+
+<p id="resp" style="margin-top:20px;font-size:20px"></p>
+</div>
+
+<script>
+let current=1
+
+function nextPage(){
+document.getElementById("p"+current).classList.remove("active")
+current++
+document.getElementById("p"+current).classList.add("active")
+}
+
+function yes(){
+document.getElementById("resp").innerHTML="💖 Agora oficialmente você me fez a pessoa mais feliz do mundo 💖"
+}
+
+function moveButton(btn){
+btn.style.position="absolute"
+btn.style.left=Math.random()*80+"%"
+btn.style.top=Math.random()*80+"%"
+}
+
+</script>
+
+</body>
+</html>
